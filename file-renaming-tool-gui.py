@@ -26,7 +26,7 @@ import customtkinter as ctk
 
 SCRIPT_DIR = Path(__file__).resolve().parent
 # The build scripts in packaging/ read the app's version from here.
-VERSION = "1.1.0"
+VERSION = "1.1.1"
 ICON_ICO = SCRIPT_DIR / "file-renaming-tool.ico"
 ICON_PNG = SCRIPT_DIR / "file-renaming-tool.png"
 WINDOWS_APP_ID = "file-name-tool.gui"

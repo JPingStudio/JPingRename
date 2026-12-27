@@ -18,7 +18,7 @@ Renaming can't be undone automatically, so back up important files first.
 
 ## Download
 
-Download from the [Releases page](https://github.com/pingjiang2013/file-name-tool/releases/latest); no Python needed.
+Download from the [Releases page](https://github.com/JPingStudio/file-name-tool/releases/latest); no Python needed.
 
 ### Windows
 

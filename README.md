@@ -18,7 +18,7 @@
 
 ## 下载
 
-在 [Releases 页面](https://github.com/pingjiang2013/file-name-tool/releases/latest)下载，无需安装 Python。
+在 [Releases 页面](https://github.com/JPingStudio/file-name-tool/releases/latest)下载，无需安装 Python。
 
 ### Windows
 

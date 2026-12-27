@@ -1,11 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" viewBox="0 0 36 36">
-<defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3B82F6"/><stop offset="1" stop-color="#1D4ED8"/></linearGradient>
-</defs>
+<defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3B82F6"/><stop offset="1" stop-color="#1D4ED8"/></linearGradient></defs>
 <rect x="1" y="1" width="34" height="34" rx="8" fill="url(#g)"/>
-<path d="M11 5H22L27 10V29Q27 31 25 31H11Q9 31 9 29V7Q9 5 11 5Z" fill="#fff" />
-<path d="M22 5L27 10H23Q22 10 22 9Z" fill="#C3D3FC"/>
-<rect x="12" y="13" width="12" height="3" rx="1" fill="#94A3B8"/>
-<rect x="12" y="19" width="4" height="3" rx="1" fill="#94A3B8"/>
-<rect x="12" y="25" width="7" height="3" rx="1" fill="#94A3B8"/>
-<rect x="18" y="19" width="6" height="3" rx="1" fill="#EF4444"/>
+<path d="M21 11H5Q3 11 3 13V23Q3 25 5 25H21ZM28 11H31Q33 11 33 13V23Q33 25 31 25H28ZM21 6H28V8H26V28H28V30H21V28H23V8H21Z" fill="#fff"/>
+<rect x="5" y="16" width="6" height="4" rx="1" fill="#94A3B8"/>
+<rect x="12" y="16" width="7" height="4" rx="1" fill="#EF4444"/>
 </svg>

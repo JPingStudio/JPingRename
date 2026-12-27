@@ -1,9 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16">
-<defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3B82F6"/><stop offset="1" stop-color="#1D4ED8"/></linearGradient>
-</defs>
+<defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3B82F6"/><stop offset="1" stop-color="#1D4ED8"/></linearGradient></defs>
 <rect x="0" y="0" width="16" height="16" rx="3" fill="url(#g)"/>
-<rect x="4" y="2" width="8" height="12" rx="1" fill="#fff"/>
-<rect x="5" y="5" width="6" height="2" rx="0" fill="#94A3B8"/>
-<rect x="5" y="9" width="2" height="2" rx="0" fill="#94A3B8"/>
-<rect x="8" y="9" width="3" height="2" rx="0" fill="#EF4444"/>
+<path d="M9 5H2Q1 5 1 6V10Q1 11 2 11H9ZM13 5H14Q15 5 15 6V10Q15 11 14 11H13ZM9 2H13V3H12V13H13V14H9V13H10V3H9Z" fill="#fff"/>
+<rect x="2" y="7" width="2" height="2" rx="0" fill="#94A3B8"/>
+<rect x="5" y="7" width="3" height="2" rx="0" fill="#EF4444"/>
 </svg>

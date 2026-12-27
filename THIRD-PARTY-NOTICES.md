@@ -10,4 +10,4 @@
 | [darkdetect](https://github.com/albertosottile/darkdetect) | BSD-3-Clause |
 | [packaging](https://github.com/pypa/packaging) | Apache-2.0 或 BSD-2-Clause |
 
-用 `packaging/build_exe.ps1` 或 `packaging/build_app.sh` 生成的程序则包含这些库，以及 Python、Tcl/Tk 和 CustomTkinter 自带的 Roboto 字体。分发这种程序时，必须附上它们的许可证声明，并按 GPL 的要求提供文件名工具本身的源代码。
+用 `packaging/build_exe.ps1` 或 `packaging/build_app.sh` 生成的程序则包含这些库，以及 Python、Tcl/Tk 和 CustomTkinter 自带的 Roboto 字体。分发这种程序时，必须附上它们的许可证声明，并按 GPL 的要求提供 JPingRename 本身的源代码。

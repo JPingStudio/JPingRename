@@ -26,7 +26,7 @@ import customtkinter as ctk
 
 SCRIPT_DIR = Path(__file__).resolve().parent
 # The build scripts in packaging/ read the app's version from here.
-VERSION = "1.0.0"
+VERSION = "1.1.0"
 ICON_ICO = SCRIPT_DIR / "file-renaming-tool.ico"
 ICON_PNG = SCRIPT_DIR / "file-renaming-tool.png"
 WINDOWS_APP_ID = "file-name-tool.gui"
@@ -49,7 +49,7 @@ def _plural(count: int, noun: str) -> str:
 # function of the same keyword arguments where English needs plurals.
 STRINGS = {
     "zh": {
-        "title": "文件名工具",
+        "title": "JPingRename 文件名工具",
         "folder": "文件夹",
         "browse": "浏览…",
         "mode": "方式",
@@ -94,7 +94,7 @@ STRINGS = {
         "sequence.padding": "起始和结束的补零方式必须一致，例如 001 和 100",
     },
     "en": {
-        "title": "File Name Tool",
+        "title": "JPingRename",
         "folder": "Folder",
         "browse": "Browse…",
         "mode": "Mode",

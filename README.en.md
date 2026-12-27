@@ -1,4 +1,4 @@
-# File Name Tool
+# JPingRename
 
 [中文](README.md) | **English**
 
@@ -18,15 +18,15 @@ Renaming can't be undone automatically, so back up important files first.
 
 ## Download
 
-Download from the [Releases page](https://github.com/JPingStudio/file-name-tool/releases/latest); no Python needed.
+Download from the [Releases page](https://github.com/JPingStudio/JPingRename/releases/latest); no Python needed.
 
 ### Windows
 
-Download `FileNameTool.exe` and double-click it to run (64-bit Windows). The program isn't digitally signed, so Windows may show a SmartScreen warning the first time.
+Download `JPingRename.exe` and double-click it to run (64-bit Windows). The program isn't digitally signed, so Windows may show a SmartScreen warning the first time.
 
 ### Mac
 
-Download `FileNameTool.dmg`, open it and drag 文件名工具 (File Name Tool) to the Applications folder (Mac with Apple silicon, macOS 11 or later).
+Download `JPingRename.dmg`, open it and drag JPingRename to the Applications folder (Mac with Apple silicon, macOS 11 or later).
 
 The app isn't notarized by Apple, so macOS blocks it the first time. Double-click it once and close the message, then go to System Settings → Privacy & Security, click Open Anyway near the bottom of the page and confirm with your password. After that it opens normally.
 

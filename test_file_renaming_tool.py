@@ -572,11 +572,11 @@ class AppTest(TempDirTest):
         self.app.mode.set(gui.MODE_TEXT)
         self.app.preview()
         self.wait_idle()
-        self.assertEqual(self.root.title(), "文件名工具")
+        self.assertEqual(self.root.title(), "JPingRename 文件名工具")
 
         self.app._choose_language("English")
-        self.assertEqual(self.root.title(), "File Name Tool")
-        self.assertEqual(self.app.title_label.cget("text"), "File Name Tool")
+        self.assertEqual(self.root.title(), "JPingRename")
+        self.assertEqual(self.app.title_label.cget("text"), "JPingRename")
         self.assertEqual(self.app.pattern_label.cget("text"), "Text")
         self.assertEqual(self.app.mode_button.get(), "Remove text")
         self.assertEqual(self.app.preview_button.cget("text"), "Preview")
@@ -601,7 +601,7 @@ class AppTest(TempDirTest):
         root.withdraw()
         self.addCleanup(root.destroy)
         app = gui.App(root, self.settings)
-        self.assertEqual(root.title(), "File Name Tool")
+        self.assertEqual(root.title(), "JPingRename")
         self.assertEqual(app.language_button.get(), "English")
         self.assertEqual(app.status_label.cget("text"), gui.tr("ready"))
 

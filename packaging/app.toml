@@ -1,7 +1,7 @@
 # Settings for build_app.sh (Mac .dmg) and build_exe.ps1 (Windows .exe); the keys
 # are described in app_config.py.
-name = "FileNameTool"
-title = "文件名工具"
+name = "JPingRename"
+title = "JPingRename"
 main = "file-renaming-tool-gui.py"
 bundle_id = "io.github.pingjiang2013.file-name-tool"
 icon_ico = "file-renaming-tool.ico"

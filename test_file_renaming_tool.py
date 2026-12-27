@@ -429,6 +429,16 @@ class LanguageTest(TempDirTest):
         self.assertEqual(gui.problem_label("Permission denied"), "Permission denied")
 
 
+class IconTest(unittest.TestCase):
+    def test_the_ico_has_the_sizes_windows_shows(self) -> None:
+        data = gui.ICON_ICO.read_bytes()
+        count = int.from_bytes(data[4:6], "little")
+        held = {data[6 + 16 * i] or 256 for i in range(count)}
+        for percent in (100, 125, 150, 200, 250, 300, 400):
+            with self.subTest(scaling=percent):
+                self.assertLessEqual(set(gui.windows_icon_sizes(96 * percent // 100)), held)
+
+
 class AppTest(TempDirTest):
     def setUp(self) -> None:
         super().setUp()

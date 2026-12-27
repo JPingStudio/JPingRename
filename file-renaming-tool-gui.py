@@ -303,6 +303,34 @@ def relative_label(path: str, directory: str) -> str:
         return path
 
 
+def windows_icon_sizes(dpi: int) -> tuple[int, int]:
+    """The title bar's and the taskbar's icon size in pixels at this display scaling."""
+    return round(16 * dpi / 96), round(24 * dpi / 96)
+
+
+def set_sharp_windows_icon(root, icon_ico) -> None:
+    """Give the window the .ico's own version for each place Windows shows it."""
+    import ctypes
+    from ctypes import wintypes
+
+    user32 = ctypes.WinDLL("user32")  # Private: argtypes here affect nobody else.
+    user32.GetDpiForWindow.argtypes = [wintypes.HWND]
+    user32.LoadImageW.argtypes = [wintypes.HINSTANCE, wintypes.LPCWSTR, wintypes.UINT,
+                                  ctypes.c_int, ctypes.c_int, wintypes.UINT]
+    user32.LoadImageW.restype = wintypes.HANDLE
+    user32.SendMessageW.argtypes = [wintypes.HWND, wintypes.UINT, wintypes.WPARAM, wintypes.LPARAM]
+    image_icon, load_from_file, wm_seticon = 1, 0x10, 0x80
+    try:
+        window = int(root.wm_frame(), 16)
+    except tk.TclError:
+        return  # Closed already.
+    sizes = windows_icon_sizes(user32.GetDpiForWindow(window) or 96)
+    for which, size in enumerate(sizes):  # 0: ICON_SMALL, 1: ICON_BIG
+        icon = user32.LoadImageW(None, str(icon_ico), image_icon, size, size, load_from_file)
+        if icon:  # Windows frees it when the program ends.
+            user32.SendMessageW(window, wm_seticon, which, icon)
+
+
 class App:
     def __init__(self, root: ctk.CTk, settings_file: Path | None = None) -> None:
         """settings_file keeps the chosen language; None keeps nothing."""
@@ -360,6 +388,9 @@ class App:
             if os.name == "nt":
                 # Calling this also stops CustomTkinter applying its own icon.
                 self.root.iconbitmap(str(ICON_ICO))
+                # Tk hands Windows only the 16 px version, which looks blurred when enlarged.
+                self.root.bind("<Map>", lambda event: event.widget is self.root
+                               and set_sharp_windows_icon(self.root, ICON_ICO), add="+")
             else:
                 # Tk drops the image unless a reference to it is kept.
                 self.icon_image = tk.PhotoImage(file=str(ICON_PNG))

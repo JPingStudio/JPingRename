@@ -26,7 +26,7 @@ import customtkinter as ctk
 
 SCRIPT_DIR = Path(__file__).resolve().parent
 # The build scripts in packaging/ read the app's version from here.
-VERSION = "1.1.2"
+VERSION = "1.1.3"
 ICON_ICO = SCRIPT_DIR / "file-renaming-tool.ico"
 ICON_PNG = SCRIPT_DIR / "file-renaming-tool.png"
 STUDIO_LOGO_MAC = SCRIPT_DIR / "studio-logo.png"

@@ -57,3 +57,5 @@ To build the `.exe` yourself, run `pwsh -File packaging/build_exe.ps1` in PowerS
 Copyright (C) 2026 pingjiang2013
 
 This program is free software: you can redistribute it and/or modify it under the terms of the GNU General Public License version 3 as published by the Free Software Foundation (SPDX: `GPL-3.0-only`). This program comes with no warranty. See [LICENSE](LICENSE) for the full text.
+
+The JPing Studio name and logo (`studio-logo*.png` and `packaging/splash/`) are not covered by this license: unmodified copies may keep them, but modified versions may not use them.

@@ -29,6 +29,10 @@ SCRIPT_DIR = Path(__file__).resolve().parent
 VERSION = "1.1.2"
 ICON_ICO = SCRIPT_DIR / "file-renaming-tool.ico"
 ICON_PNG = SCRIPT_DIR / "file-renaming-tool.png"
+STUDIO_LOGO_MAC = SCRIPT_DIR / "studio-logo.png"
+# Holds these sizes in pixels, side by side from the left.
+STUDIO_LOGO = SCRIPT_DIR / "studio-logo-sizes.png"
+STUDIO_LOGO_SIZES = (24, 30, 36, 42, 48, 54, 60, 72, 84, 96, 120, 144)
 WINDOWS_APP_ID = "file-name-tool.gui"
 POLL_INTERVAL_MS = 50
 # Long enough for CustomTkinter to finish redrawing the Windows title bar.
@@ -331,6 +335,45 @@ def set_sharp_windows_icon(root, icon_ico) -> None:
             user32.SendMessageW(window, wm_seticon, which, icon)
 
 
+class StudioLogo(ctk.CTkImage):
+    """JPing Studio's logo, `size` points high, as the picture made for each display scaling.
+
+    CTkImage itself would resize one picture, which blurs it and needs Pillow.
+    """
+
+    def __init__(self, parent, size: int) -> None:
+        # Not CTkImage's own __init__, which asks for Pillow.
+        self._configure_callback_list = []
+        self._size = (size, size)
+        self.parent = parent
+        self.pictures = {}  # Tk drops a picture unless a reference to it is kept.
+
+    def create_scaled_photo_image(self, widget_scaling: float, appearance_mode: str):
+        """CTkLabel asks for this at the start and whenever the scaling changes."""
+        pixels = round(self._size[0] * widget_scaling)
+        if pixels not in self.pictures:
+            try:
+                self.pictures[pixels] = self._picture(pixels)
+            except tk.TclError:
+                self.pictures[pixels] = ""  # A missing file must not stop the app from opening.
+        return self.pictures[pixels]
+
+    def _picture(self, pixels: int):
+        if sys.platform == "darwin":
+            # Unlike a PhotoImage, an nsimage uses all the pixels of a Retina display.
+            return self.parent.tk.call(
+                "image", "create", "nsimage", "-source", str(STUDIO_LOGO_MAC), "-as", "file",
+                "-width", pixels, "-height", pixels,
+            )
+        sizes = STUDIO_LOGO_SIZES
+        size = min(sizes, key=lambda size: abs(size - pixels))
+        left = sum(sizes[: sizes.index(size)])
+        all_sizes = tk.PhotoImage(master=self.parent, file=str(STUDIO_LOGO))
+        picture = tk.PhotoImage(master=self.parent)
+        picture.tk.call(picture, "copy", all_sizes, "-from", left, 0, left + size, size)
+        return picture
+
+
 class App:
     def __init__(self, root: ctk.CTk, settings_file: Path | None = None) -> None:
         """settings_file keeps the chosen language; None keeps nothing."""
@@ -525,6 +568,15 @@ class App:
         for tag, colour in (("bad", DANGER), ("warn", WARNING), ("good", SUCCESS)):
             self.results_box.tag_config(tag, foreground=colour[int(dark)])
 
+        self.studio_label = ctk.CTkLabel(
+            root,
+            image=StudioLogo(root, 24),
+            text="  JPing Studio",
+            compound="left",
+            font=self.body_font,
+            text_color=MUTED,
+        )
+        self.studio_label.grid(row=3, column=0, sticky="w", padx=20, pady=(0, 16))
         actions = ctk.CTkFrame(root, fg_color="transparent")
         actions.grid(row=3, column=0, sticky="e", padx=20, pady=(0, 16))
         self.preview_button = ctk.CTkButton(
@@ -856,6 +908,19 @@ class App:
             take_windows_foreground(root.winfo_id())
         except tk.TclError:
             pass  # Closed already; nothing to show.
+        close_splash()
+
+
+def close_splash() -> None:
+    """Take away the picture that the Windows .exe shows while it unpacks itself."""
+    if "_PYI_SPLASH_IPC" not in os.environ:  # Set by that .exe only (packaging/splash.py).
+        return
+    import pyi_splash
+
+    try:
+        pyi_splash.close()
+    except OSError:
+        pass  # It has gone by itself, after a very slow start.
 
 
 def take_windows_foreground(window_id: int) -> None:

@@ -36,6 +36,8 @@
 
     uv run file-renaming-tool-gui.py
 
+所需库的版本固定在 `file-renaming-tool-gui.py.lock` 中；要更新版本，请运行 `uv lock --script file-renaming-tool-gui.py --upgrade`。
+
 界面右上角的“中文 | English”用来切换语言，选择会被记住。
 
 也可以在命令行中使用（只需要 Python 3.10 或更高版本），例如：
